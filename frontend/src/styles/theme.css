@@ -1,0 +1,136 @@
+/* ============================================================
+   "Clean Light" — warm-paper canvas, editorial analytics look.
+   Outcome system: grass green (home) · slate (draw) · burnt amber (away).
+   ============================================================ */
+
+:root {
+  /* Surfaces (paper → raised) */
+  --bg-0: #f6f7f4;          /* page / warm paper */
+  --bg-1: #ffffff;          /* base card */
+  --bg-2: #ffffff;          /* raised card */
+  --bg-3: #eef1ea;          /* hover / inset */
+  --line: #e3e6de;          /* hairline borders */
+  --line-soft: #edefe9;
+
+  /* Text */
+  --text-hi: #141a1f;
+  --text-mid: #5a6470;
+  --text-lo: #97a0ab;
+
+  /* Outcome accents */
+  --home: #15803d;          /* grass green — home */
+  --home-2: #1fa356;        /* lighter partner for gradients */
+  --home-soft: #15803d18;
+  --draw: #64748b;          /* slate — draw */
+  --draw-soft: #64748b18;
+  --away: #b45309;          /* burnt amber — away */
+  --away-2: #d2690f;
+  --away-soft: #b4530918;
+
+  /* Accent helpers — glow follows the (dynamic) team accent colour. */
+  --on-accent: #ffffff;     /* text on a filled accent */
+  --glow: 0 10px 26px -10px color-mix(in srgb, var(--home) 55%, transparent);
+  --glow-amber: 0 10px 26px -10px color-mix(in srgb, var(--away) 55%, transparent);
+
+  /* Shadows tuned for light */
+  --shadow-sm: 0 1px 2px #1620250a, 0 1px 3px #1620250d;
+  --shadow-md: 0 6px 16px -6px #16202514, 0 12px 30px -12px #1620251f;
+  --shadow-lg: 0 20px 50px -24px #16202533;
+
+  /* Radii / motion */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-sans: "Sora", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-hi);
+  background: var(--bg-0);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---- Animated background (light) -------------------------- */
+/* Soft tinted aurora drifting on warm paper + a faint dot grid.
+   Subtle by design — adds depth without shouting. */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 760px at 12% -8%, #e6f1e9 0%, transparent 55%),
+    radial-gradient(950px 680px at 100% 0%, #f6ecdd 0%, transparent 52%),
+    var(--bg-0);
+}
+
+/* Team-coloured side tints (driven by --home-tint / --away-tint on app root). */
+.bg__side {
+  position: absolute;
+  inset: 0;
+  transition: background 0.7s var(--ease);
+}
+.bg__side--home { background: linear-gradient(to right, var(--home-tint, transparent) 0%, transparent 46%); }
+.bg__side--away { background: linear-gradient(to left,  var(--away-tint, transparent) 0%, transparent 46%); }
+
+.bg__grid {
+  position: absolute;
+  inset: -2px;
+  background-image: radial-gradient(circle, #c7cdc2 1px, transparent 1.4px);
+  background-size: 32px 32px;
+  opacity: 0.4;
+  mask-image: radial-gradient(120% 95% at 50% 0%, #000 25%, transparent 78%);
+}
+
+/* Neutral depth blobs — kept faint so the team tints carry the colour. */
+.bg__blob {
+  position: absolute;
+  width: 44vw;
+  height: 44vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  will-change: transform;
+}
+.bg__blob--teal  { background: #e7eae3; top: -14%; left: -10%;  animation: drift1 28s var(--ease) infinite alternate; }
+.bg__blob--amber { background: #efeae1; top: 6%;   right: -14%; animation: drift2 34s var(--ease) infinite alternate; }
+.bg__blob--deep  { background: #e6e9ee; bottom: -24%; left: 32%; animation: drift3 40s var(--ease) infinite alternate; }
+
+@keyframes drift1 { to { transform: translate3d(7vw, 9vh, 0) scale(1.15); } }
+@keyframes drift2 { to { transform: translate3d(-9vw, 7vh, 0) scale(1.1); } }
+@keyframes drift3 { to { transform: translate3d(6vw, -7vh, 0) scale(1.2); } }
+
+.bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 120% at 50% -10%, transparent 60%, #e7e9e240 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg__blob { animation: none; }
+}
+
+/* ---- Scrollbar ------------------------------------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: #d6dad0;
+  border-radius: 10px;
+  border: 2px solid var(--bg-0);
+}
+::-webkit-scrollbar-thumb:hover { background: #c3c8bd; }
+
+::selection { background: var(--home); color: #ffffff; }

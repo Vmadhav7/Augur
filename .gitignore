@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.local
+
+# Data: commit the source results.csv + small model artifacts (ratings/poisson
+# json) so the app runs on clone. Ignore large regenerable derived data and any
+# cached third-party (API-Football) responses.
+ml/data/match_history.csv
+ml/data/wc_cache/
+
+# Models
+*.pkl
+*.joblib
+
+# Node / React
+node_modules/
+frontend/build/
+frontend/dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+numpy>=1.24
+# Live data (Phase 2, needs API key):
+httpx>=0.27
+python-dotenv>=1.0
